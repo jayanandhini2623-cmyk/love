@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Anniversary</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="anniversary-page">
+
+  <!-- Background Music -->
+  <audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Floating Hearts -->
+  <div class="hearts-container"></div>
+
+  <!-- Love Calendar -->
+  <div class="calendar love-calendar">
+    <h2>June 2024</h2>
+
+    <div class="days">
+      <span>Sun</span><span>Mon</span><span>Tue</span>
+      <span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span>1</span>
+
+      <span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+      <span>9</span>
+
+      <span class="heart-day">❤️</span>
+
+      <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span>
+      <span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span>
+      <span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span>
+      <span>30</span>
+    </div>
+  </div>
+
+  <!-- Names -->
+  <div class="names">
+    <h1>Bhuvanesh</h1>
+    <h1>&</h1>
+    <h1>Jaya Nandhini</h1>
+    <p>Forever & Always</p>
+  </div>
+
+  <!-- Memories Button -->
+  <button class="memories-btn" onclick="goMemories()">Memories</button>
+
+  <!-- ✅ NEW: Games Button (Fixed) -->
+  <button class="games-btn" onclick="goGames()">Games 🎮</button>
+
+
+
+  <!-- ================= LOVE LETTER SECTION ================= -->
+  <section class="love-letter-section">
+    <div class="envelope-container" id="envelopeContainer" onclick="showPasswordModal()">
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        <div class="letter"></div>
+        <div class="heart-seal">❤️</div>
+      </div>
+      <p class="click-hint">Click for a secret...</p>
+    </div>
+
+    <!-- Hidden Beating Heart (Revealed after password) -->
+    <div class="secret-heart-container" id="secretHeartContainer" style="display: none;">
+      <div class="big-beating-heart" onclick="revealMessage()"
+        style="position: relative; display: flex; justify-content: center; align-items: center;">
+        💖
+        <span id="innerHeartText"
+          style="opacity: 0; transition: opacity 0.5s; font-size: 1.5rem; color: white; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; font-family: 'Great Vibes', cursive; text-shadow: 2px 2px 4px #ff3366;">I
+          Love You</span>
+      </div>
+      <p class="secret-message">My heart beats only for you! 💓</p>
+    </div>
+  </section>
+
+  <!-- PASSWORD MODAL -->
+  <div class="password-modal-overlay" id="passwordModal" style="display: none;">
+    <div class="password-modal-content">
+      <h3>Enter Secret Code 🔒</h3>
+      <input type="password" id="secretCodeInput" placeholder="Enter code..." maxlength="4">
+      <button onclick="checkSecretCode()">Unlock</button>
+      <button class="close-btn" onclick="closePasswordModal()">Cancel</button>
+      <p id="errorMsg" style="color: #ff4d4d; display: none; margin-top: 10px;">Incorrect Code ❌</p>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+
+  <!-- ✅ NEW: Inline script (navigation only, existing script untouched) -->
+  <script>
+    function goGames() {
+      window.location.href = "games.html";
+    }
+  </script>
+</body>
+
+</html>

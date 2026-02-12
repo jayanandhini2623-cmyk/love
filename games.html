@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Love Games</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=JetBrains+Mono&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Additional styles for puzzle & balloon tiles */
+    /* Additional styles for puzzle & balloon tiles */
+    #balloonGameArea .balloon {
+      width: 60px;
+      height: 80px;
+      position: absolute;
+      bottom: 0;
+      background: radial-gradient(circle at 30% 30%, #ffb3c6, #ff77aa);
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      /* Egg/Balloon shape */
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: inset -5px -5px 10px rgba(0, 0, 0, 0.1);
+      z-index: 2;
+    }
+
+    /* Balloon Knot */
+    #balloonGameArea .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid #ff77aa;
+    }
+
+    /* Balloon String */
+    #balloonGameArea .balloon::before {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Balloon Text */
+    #balloonGameArea .balloon span {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+      pointer-events: none;
+      /* Let clicks pass to balloon */
+      margin-top: -10px;
+      /* Adjust vertical center */
+    }
+
+    #puzzleGameArea {
+      display: grid;
+      width: 300px;
+      height: 300px;
+      margin: 20px auto;
+      gap: 2px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+    }
+
+    .puzzle-tile {
+      background-size: 300px 300px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .puzzle-tile.correct {
+      border: 2px solid #ff77aa;
+    }
+  </style>
+</head>
+
+<body class="games-page">
+
+  <h1 class="games-title">Our Love Games 💖</h1>
+
+  <!-- GAMES MENU -->
+  <div class="games-menu" id="gamesMenu">
+    <div class="game-card" onclick="openBalloonGame()">
+      <h3>🎈 Balloon Pop</h3>
+      <p>Pop balloons to reveal our names</p>
+    </div>
+
+    <div class="game-card" onclick="openPuzzleGame()">
+      <h3>🧩 Photo Puzzle</h3>
+      <p>Fix the photo in correct order</p>
+    </div>
+  </div>
+
+  <!-- GAME DISPLAY AREA -->
+  <div class="game-display" id="gameDisplay"></div>
+
+  <!-- Back Button -->
+  <button class="back-to-menu" id="backBtn" onclick="backToMenu()" style="display:none;">
+    ⬅ Back to Games
+  </button>
+
+  <script>
+    const gamesMenu = document.getElementById("gamesMenu");
+    const gameDisplay = document.getElementById("gameDisplay");
+    const backBtn = document.getElementById("backBtn");
+
+    // ---------- BALLOON POP GAME ----------
+    const NAME = "NANDHINIBHUVA".split("");
+    let revealed = [];
+
+    function openBalloonGame() {
+      gamesMenu.style.display = "none";
+      gameDisplay.style.display = "block";
+      backBtn.style.display = "inline-block";
+
+      gameDisplay.innerHTML = `
+    <h2 style="text-align:center;">🎈 Balloon Pop Game</h2>
+    <p style="text-align:center; font-family:'JetBrains Mono', monospace;">
+      Pop correct balloons to reveal: NANDHINI + BHUVA
+    </p>
+    <h3 id="revealText" style="text-align:center; letter-spacing:6px; margin:15px 0; font-family: 'Times New Roman', Times, serif;">
+      ${"_ ".repeat(NAME.length)}
+    </h3>
+    <div id="balloonGameArea"></div>
+  `;
+
+      revealed = Array(NAME.length).fill("_");
+      startBalloons();
+    }
+
+    function startBalloons() {
+      const area = document.getElementById("balloonGameArea");
+      area.innerHTML = "";
+
+      const interval = setInterval(() => {
+        const balloon = document.createElement("div");
+        balloon.className = "balloon";
+        balloon.style.left = Math.random() * 90 + "%";
+
+        const isCorrect = Math.random() < 0.3; // 30% correct letters
+        const letter = isCorrect ? NAME[revealed.indexOf("_")] : String.fromCharCode(65 + Math.floor(Math.random() * 26));
+        balloon.dataset.letter = letter;
+
+        balloon.innerHTML = `<span>${letter}</span>`;
+
+        balloon.onclick = () => {
+          if (NAME.includes(letter)) {
+            const idx = NAME.findIndex((l, i) => l === letter && revealed[i] === "_");
+            if (idx !== -1) {
+              revealed[idx] = letter;
+              document.getElementById("revealText").innerText = revealed.join(" ");
+            }
+          }
+          balloon.remove();
+          if (!revealed.includes("_")) {
+            clearInterval(interval);
+            setTimeout(() => alert("🎉 You Won! Names Revealed 💖"), 300);
+          }
+        };
+
+        area.appendChild(balloon);
+        // Balloon floats up animation
+        let pos = 0;
+        const floatInterval = setInterval(() => {
+          pos += 2;
+          balloon.style.bottom = pos + "px";
+          if (pos > 300) clearInterval(floatInterval);
+        }, 50);
+
+        setTimeout(() => balloon.remove(), 6000);
+      }, 800);
+    }
+
+    // ---------- PHOTO PUZZLE GAME ----------
+    const PUZZLE_IMG = "puzzle.jpg"; // put your photo in same folder
+    const SIZE = 3;
+    let firstTile = null;
+
+    function openPuzzleGame() {
+      gamesMenu.style.display = "none";
+      gameDisplay.style.display = "block";
+      backBtn.style.display = "inline-block";
+
+      gameDisplay.innerHTML = `
+    <h2 style="text-align:center;">🧩 Photo Puzzle Game</h2>
+    <p style="text-align:center; font-family:'JetBrains Mono', monospace;">
+      Arrange the photo correctly to win 💖
+    </p>
+    <div id="puzzleGameArea"></div>
+  `;
+
+      initPuzzle();
+    }
+
+    function initPuzzle() {
+      const area = document.getElementById("puzzleGameArea");
+      area.innerHTML = "";
+
+      let tiles = [];
+      for (let i = 0; i < SIZE * SIZE; i++) tiles.push(i);
+      tiles.sort(() => Math.random() - 0.5);
+
+      tiles.forEach(i => {
+        const tile = document.createElement("div");
+        tile.className = "puzzle-tile";
+        tile.style.backgroundImage = `url('${PUZZLE_IMG}')`;
+        tile.style.backgroundPosition = `${-(i % SIZE) * 100}px ${-Math.floor(i / SIZE) * 100}px`;
+        tile.dataset.index = i;
+        tile.onclick = () => selectTile(tile);
+        area.appendChild(tile);
+      });
+    }
+
+    function selectTile(tile) {
+      if (!firstTile) {
+        firstTile = tile;
+        tile.style.outline = "3px solid #ff77aa";
+      } else {
+        const temp = firstTile.style.backgroundPosition;
+        firstTile.style.backgroundPosition = tile.style.backgroundPosition;
+        tile.style.backgroundPosition = temp;
+
+        firstTile.style.outline = "none";
+        firstTile = null;
+
+        checkPuzzleWin();
+      }
+    }
+
+    function checkPuzzleWin() {
+      const tiles = Array.from(document.getElementById("puzzleGameArea").children);
+      for (let i = 0; i < tiles.length; i++) {
+        const bgPos = tiles[i].style.backgroundPosition.replace("px", "").split(" ");
+        const correctX = -(i % SIZE) * 100;
+        const correctY = -Math.floor(i / SIZE) * 100;
+        if (parseInt(bgPos[0]) !== correctX || parseInt(bgPos[1]) !== correctY) return false;
+      }
+      setTimeout(() => alert("🎉 Puzzle Solved! 💖"), 200);
+    }
+
+    // ---------- BACK TO MENU ----------
+    function backToMenu() {
+      gameDisplay.style.display = "none";
+      backBtn.style.display = "none";
+      gamesMenu.style.display = "grid";
+      gameDisplay.innerHTML = "";
+    }
+  </script>
+
+</body>
+
+</html>
